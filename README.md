@@ -2,8 +2,6 @@
 
 <h1>Bhangar Khata</h1>
 
-<p><i>The yard app for an iron scrap business: purchase slips by voice, party khata, stock, trucks to the mill and the daily cash book.</i></p>
-
 </div>
 
 ---
@@ -54,6 +52,8 @@ Grades come pre-loaded: jada, katran, patra, commercial, casting, engine, motor,
 
 ## Technical Architecture
 
+Bhangar Khata is a Kotlin Multiplatform app that works fully offline, with an optional Firebase backend for sync and AI.
+
 ```text
 Language:             Kotlin (Multiplatform, Android target)
 UI Framework:         Compose Multiplatform (Material 3)
@@ -80,6 +80,7 @@ backend/      Firebase Cloud Functions: voice entry, the assistant, rate cards a
 Money is stored in paise (`Long`) and weights in kg (`Double`).
 
 ### Tech Stack
+
 * **Kotlin Multiplatform** - Shared code, with Android as the only target for now.
 * **Compose Multiplatform** - Declarative UI toolkit.
 * **Material 3** - Latest Material Design system for beautiful, accessible UIs.
