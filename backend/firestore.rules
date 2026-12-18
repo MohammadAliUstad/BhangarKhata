@@ -1,0 +1,71 @@
+rules_version = '2';
+
+// Bhangar Khata: each family business shares one khata.
+//   businesses/{biz}             who is in it (members) and who may join (phones, emails)
+//   businesses/{biz}/rows/{row}  the khata itself, one document per table row
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Invited by the number or (verified) email they signed in with.
+    function invited(data) {
+      return signedIn() && (
+        request.auth.token.get('phone_number', '') in data.phones ||
+        (request.auth.token.get('email_verified', false) == true &&
+          request.auth.token.get('email', '').lower() in data.emails)
+      );
+    }
+
+    function isMember(biz) {
+      return signedIn() &&
+        request.auth.uid in get(/databases/$(database)/documents/businesses/$(biz)).data.members;
+    }
+
+    // The market page and its lock are written only by the server (which ignores these rules).
+    match /market/{doc} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+    match /marketDays/{day} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /businesses/{biz} {
+      allow read: if signedIn() && (request.auth.uid in resource.data.members || invited(resource.data));
+
+      // Anyone signed in may start a business of their own, with only themselves in it.
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.members == [request.auth.uid]
+        && request.resource.data.phones is list
+        && request.resource.data.emails is list;
+
+      allow update: if signedIn() && (
+        // The owner manages everything but who owns it.
+        (resource.data.ownerUid == request.auth.uid
+          && request.resource.data.ownerUid == resource.data.ownerUid
+          && request.auth.uid in request.resource.data.members)
+        ||
+        // Someone invited may add only themselves.
+        (invited(resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'memberLabels'])
+          && request.resource.data.members.toSet().difference(resource.data.members.toSet()).hasOnly([request.auth.uid])
+          && resource.data.members.toSet().difference(request.resource.data.members.toSet()).size() == 0)
+      );
+
+      allow delete: if false;
+
+      match /rows/{row} {
+        allow read: if isMember(biz);
+        allow write: if isMember(biz)
+          && request.resource.data.keys().hasOnly(['t', 'i', 'r', 'd', 'at', 'by'])
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.at == request.time;
+      }
+    }
+  }
+}

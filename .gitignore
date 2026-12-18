@@ -1,0 +1,78 @@
+*.iml
+.kotlin
+.gradle
+**/build/
+xcuserdata
+!src/**/build/
+local.properties
+.idea
+.DS_Store
+captures
+.externalNativeBuild
+.cxx
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+**/xcshareddata/WorkspaceSettings.xcsettings
+node_modules/
+backend/functions/lib/
+.firebaserc
+mobileApp/*/venv/
+__pycache__/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+.firebase/
+
+# Local Claude Code config
+.claude/
+/androidApp/release/androidApp-release.aab
+androidApp/release/
+
+# Editor / agent local state
+.vscode/
+.artifacts/
+*.hprof
+
+# Working notes — kept local, not part of the repo
+CLAUDE.md
+ARCHITECTURE.md
+TESTING.md
+
+# Xcode local build state (xcuserdata and *.xcodeproj/* are handled above)
+DerivedData/
+*.swiftpm/
+
+# Signing material — never commit. Distribution certs, provisioning profiles and
+# upload keys are per-developer secrets; a leaked one can ship a build as you.
+*.jks
+*.keystore
+*.p8
+*.p12
+*.cer
+*.certSigningRequest
+*.mobileprovision
+key.properties
+keystore.properties
+
+# Cloud Functions secrets and emulator state (.firebase/ is handled above)
+.env
+.env.*
+!.env.example
+.runtimeconfig.json
+firebase-export-*/
+
+# Python — the existing venv rule only covers mobileApp/*/venv/
+.venv/
+venv/
+*.pyc
+
+# Built APKs and baseline profiles per flavor
+androidApp/staging/
+androidApp/prod/
+
+# Firebase config for your own project
+google-services.json
