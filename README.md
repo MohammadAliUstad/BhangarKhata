@@ -4,10 +4,6 @@
 
 <p><i>The yard app for an iron scrap business: purchase slips by voice, party khata, stock, trucks to the mill and the daily cash book.</i></p>
 
-<br/>
-
-[Report Bug](https://github.com/MohammadAliUstad/BhangarKhata/issues) · [Request Feature](https://github.com/MohammadAliUstad/BhangarKhata/issues) · [Download Latest Release](https://github.com/MohammadAliUstad/BhangarKhata/releases)
-
 </div>
 
 ---
