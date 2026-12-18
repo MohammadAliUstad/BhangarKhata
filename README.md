@@ -134,7 +134,7 @@ firebase use --add
 cd functions && npm install
 firebase functions:secrets:set SONIOX_API_KEY
 firebase functions:secrets:set GEMINI_API_KEY
-firebase functions:secrets:set APP_KEY        # any long random string
+firebase functions:secrets:set APP_KEY
 firebase deploy --only functions
 ```
 * Put the function's base URL and the same APP_KEY in `local.properties` (it is git-ignored):
