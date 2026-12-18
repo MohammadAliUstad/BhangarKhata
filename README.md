@@ -176,4 +176,4 @@ No license has been chosen for Bhangar Khata yet, so all rights are reserved for
 
 Found a bug or have an idea? [Open an issue](https://github.com/MohammadAliUstad/BhangarKhata/issues) or [send an email](mailto:mohammadaliustad@gmail.com).
 
-Bhangar Khata is made by [Mohammad Ali Ustad](https://github.com/MohammadAliUstad) under [Yugen Tech](https://play.google.com/store/apps/developer?id=Yugen+Tech). Also from the same desk: [Sessions](https://github.com/MohammadAliUstad/Sessions), a focus timer.
+Bhangar Khata is made by [Mohammad Ali Ustad](https://github.com/MohammadAliUstad) under [Yugen Tech](https://play.google.com/store/apps/developer?id=Yugen+Tech).
